@@ -1,0 +1,62 @@
+name: GistDew daily posts
+
+on:
+  schedule:
+    # 05:35 UTC = 05:35 UK in winter, 06:35 in summer. Runs well before the 08:30 email.
+    - cron: "35 5 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Write a new batch even if today's posts already exist"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gistdew-daily-posts
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: |
+          pip install markdown pillow playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Write today's posts with Claude
+        id: write
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GISTDEW_MODEL: ${{ vars.GISTDEW_MODEL }}
+          GISTDEW_FORCE: ${{ inputs.force && '1' || '0' }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add your Claude API key as a repository secret named ANTHROPIC_API_KEY (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          python tools/daily_writer.py
+
+      - name: Build feed and cover images
+        if: steps.write.outputs.skip != 'true'
+        run: python tools/build_content.py "source/${{ steps.write.outputs.date }}" . --fonts tools/fonts --merge --step-hours 2
+
+      - name: Commit and push
+        if: steps.write.outputs.skip != 'true'
+        run: |
+          git config user.name "GistDew bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source posts.json digest.json images
+          git commit -m "Daily posts: ${{ steps.write.outputs.date }}"
+          git pull --rebase origin main
+          git push origin HEAD:main

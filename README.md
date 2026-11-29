@@ -8,7 +8,13 @@ Feed URL for the plugin:
 https://raw.githubusercontent.com/trcportals-droid/gistdew-content/main/posts.json
 ```
 
-## How a daily update works
+## Automatic daily posts (GitHub Actions)
+
+`.github/workflows/daily-posts.yml` runs every morning at 05:35 UTC. It calls `tools/daily_writer.py`, which researches the news with the Claude API and writes 3 posts plus `digest.json`, then builds them and commits "Daily posts: YYYY-MM-DD". If today's `source/YYYY-MM-DD/posts.md` already exists it does nothing.
+
+Setup: add the repository secret `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions). Optional repository variable `GISTDEW_MODEL` (default `claude-sonnet-5-5`). To run it by hand: Actions → GistDew daily posts → Run workflow.
+
+## How a daily update works (by hand)
 
 1. Write the day's posts as Markdown in a new folder, for example `source/2026-11-28/posts.md`, using the format below.
 2. Build them into the feed (this renders the HTML, makes the branded cover images and merges them into `posts.json`):
