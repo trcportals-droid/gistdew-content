@@ -1,8 +1,12 @@
 name: GistDew daily posts
 
+# Claude Code writes 3 posts + the email copy each morning using David's Claude
+# subscription (CLAUDE_CODE_OAUTH_TOKEN secret, made with `claude setup-token`).
+# This workflow then builds the feed and cover images and commits them.
+
 on:
   schedule:
-    # 05:35 UTC = 05:35 UK in winter, 06:35 in summer. Runs well before the 08:30 email.
+    # 05:35 UTC = 05:35 UK in winter, 06:35 in summer. Well before the 08:30 email.
     - cron: "35 5 * * *"
   workflow_dispatch:
     inputs:
@@ -13,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: gistdew-daily-posts
@@ -21,7 +26,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
 
@@ -34,29 +39,43 @@ jobs:
           pip install markdown pillow playwright
           python -m playwright install --with-deps chromium
 
-      - name: Write today's posts with Claude
-        id: write
+      - name: Prepare today's brief
+        id: brief
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          GISTDEW_MODEL: ${{ vars.GISTDEW_MODEL }}
           GISTDEW_FORCE: ${{ inputs.force && '1' || '0' }}
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::error::Add your Claude API key as a repository secret named ANTHROPIC_API_KEY (Settings > Secrets and variables > Actions)."
+          if [ -z "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" ]; then
+            echo "::error::Add the CLAUDE_CODE_OAUTH_TOKEN repository secret (run 'claude setup-token' on your computer, then Settings > Secrets and variables > Actions)."
             exit 1
           fi
-          python tools/daily_writer.py
+          python tools/daily_helper.py prompt
+
+      - name: Claude writes the posts
+        if: steps.brief.outputs.skip != 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allowed_bots: "*"
+          prompt: ${{ steps.brief.outputs.prompt }}
+          claude_args: |
+            --model ${{ vars.GISTDEW_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 80
+            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(python3 tools/daily_helper.py check)"
+
+      - name: Check the posts
+        if: steps.brief.outputs.skip != 'true'
+        run: python tools/daily_helper.py check
 
       - name: Build feed and cover images
-        if: steps.write.outputs.skip != 'true'
-        run: python tools/build_content.py "source/${{ steps.write.outputs.date }}" . --fonts tools/fonts --merge --step-hours 2
+        if: steps.brief.outputs.skip != 'true'
+        run: python tools/build_content.py "source/${{ steps.brief.outputs.date }}" . --fonts tools/fonts --merge --step-hours 2
 
       - name: Commit and push
-        if: steps.write.outputs.skip != 'true'
+        if: steps.brief.outputs.skip != 'true'
         run: |
           git config user.name "GistDew bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add source posts.json digest.json images
-          git commit -m "Daily posts: ${{ steps.write.outputs.date }}"
+          git commit -m "Daily posts: ${{ steps.brief.outputs.date }}"
           git pull --rebase origin main
           git push origin HEAD:main

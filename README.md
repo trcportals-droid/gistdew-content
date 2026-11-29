@@ -8,11 +8,11 @@ Feed URL for the plugin:
 https://raw.githubusercontent.com/trcportals-droid/gistdew-content/main/posts.json
 ```
 
-## Automatic daily posts (GitHub Actions)
+## Automatic daily posts (GitHub Actions + Claude subscription)
 
-`.github/workflows/daily-posts.yml` runs every morning at 05:35 UTC. It calls `tools/daily_writer.py`, which researches the news with the Claude API and writes 3 posts plus `digest.json`, then builds them and commits "Daily posts: YYYY-MM-DD". If today's `source/YYYY-MM-DD/posts.md` already exists it does nothing.
+`.github/workflows/daily-posts.yml` runs every morning at 05:35 UTC. `tools/daily_helper.py prompt` prepares the day's brief (recent posts, least-covered category); Claude Code (anthropics/claude-code-action) researches and writes `source/YYYY-MM-DD/posts.md` and `digest.json`; `tools/daily_helper.py check` validates them; then the workflow builds and commits "Daily posts: YYYY-MM-DD". If today's posts already exist it does nothing.
 
-Setup: add the repository secret `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions). Optional repository variable `GISTDEW_MODEL` (default `claude-sonnet-5-5`). To run it by hand: Actions → GistDew daily posts → Run workflow.
+Setup: on your computer run `claude setup-token` and add the token as the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (Settings → Secrets and variables → Actions). It uses your Claude subscription, no API key. The Claude GitHub App must be installed on this repo. Optional repository variable `GISTDEW_MODEL` (default `claude-sonnet-5-5`). Run it by hand: Actions → GistDew daily posts → Run workflow.
 
 ## How a daily update works (by hand)
 
