@@ -125,6 +125,13 @@ Iwobi and Bassey were both part of the Fulham side. Bassey had returned from sus
 
 That's now **seven goals conceded and none scored** in Fulham's last two league games, and nine winless matches in a row. Unless results improve quickly, Iwobi and Bassey face a long relegation battle.
 
+## Talking points
+
+- **Hull's home form is real.** Nine league games unbeaten at the MKM Stadium is no fluke, and holding a top-four side with just a third of the ball shows how organised they are.
+- **Ajayi's leadership.** On the right of a back three, he dealt with wave after wave of Liverpool attacks. His nine clearances tell the story of an afternoon spent defending his box.
+- **Fulham's slide.** Four goals conceded at home to a side near the top is a worrying sign. Fulham's problems look bigger than one bad afternoon.
+- **The gap.** Hull, eighth, are five points behind fourth-placed Liverpool. A European push isn't out of the question if their form holds.
+
 ## What it means for the Super Eagles
 
 With AFCON qualifiers resuming in March, Eric Chelle will be pleased to see Ajayi performing at a high level against top opposition. His consistency is making a strong case for a first-choice place.
