@@ -218,6 +218,16 @@ December is the most important month for Nigerian cinemas. In December 2025, cin
 
 Across West Africa in 2025, Nollywood films took **49.4%** of box office revenue, narrowly ahead of Hollywood's 48.8%, according to FilmOne's 2025 Box Office Scorecard.
 
+## What it means for Nollywood
+
+A record week is good news for the whole industry. Strong box office numbers attract investors, help producers fund bigger projects and encourage cinema chains to open more screens. It also shows that Nigerian audiences will turn out for local stories when they're well made and well marketed.
+
+For filmmakers in the diaspora, the numbers are a reminder of how big the home market has become. The Four's UK and Ireland opening, a Nollywood record of £88,658, showed there's demand abroad too.
+
+## How these figures are counted
+
+Box office figures in Nigeria are compiled from cinema reports and published weekly, usually by distributors and trackers such as FilmOne Entertainment and Fusion Intelligence. Figures can change as late reports come in, and "cumulative" totals often include preview screenings. That's why you'll sometimes see slightly different numbers for the same film in different reports.
+
 ## What to watch for next
 
 - **Will The Four pass ₦1 billion?** It needs about ₦150 million more.
