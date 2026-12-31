@@ -14,7 +14,7 @@ photo: courthouse steps and columns
 - **2 September 2025:** Nafiu Bala Gombe, then the ADC's Deputy National Chairman, went to court after former chairman Ralph Nwosu resigned and a team led by former Senate President David Mark took over the party.
 - **May 2026:** Atiku won the ADC presidential primary, organised under the Mark-led leadership.
 - **5 November 2026:** The Federal High Court, in a judgment by Justice Peter Lifu, nullified the actions of the Mark-led leadership, including the process that produced Atiku's nomination.
-- **23 December 2026:** The Court of Appeal, in a lead judgment by Justice Olubukola Banjoko, dismissed the ADC's appeal and upheld the ruling.
+- **23 December 2026:** The Court of Appeal, in a unanimous decision, dismissed the ADC's appeal and upheld the ruling.
 
 ## What the Court of Appeal decided
 
